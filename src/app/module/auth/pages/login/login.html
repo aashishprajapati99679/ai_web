@@ -1,0 +1,26 @@
+<div class="login-container" >
+    <div class="login-card">
+        <div class="login-logo" >
+            <img src="assets/images/ai-logo.png" alt="AI LOGO">
+        </div>
+        <div>
+            <form (ngSubmit)="loginForm()">
+                <div>
+                    <label> Email</label>
+                    <input type="email" name="email" [(ngModel)]="email" placeholder="Enter Email" required/>
+                </div>
+                <div>
+                    <label> Password</label>
+                    <input type="password" name="password" [(ngModel)]="password" placeholder="Enter Password" required/>
+                </div>
+                <div>
+                    <button type="submit" class="login-btn" [disabled]="loading" >{{ loading ? 'Signing In...' : 'Sign In'}}</button>
+                </div>
+            </form>
+            <div>
+                <p>Forget Password ? <a routerLink="/auth/forgot-password">Reset</a></p>
+            </div>
+        </div>
+    </div>
+
+</div>
