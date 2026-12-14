@@ -1,11 +1,11 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { LoginRequest , LoginResponse } from '../models/auth.model';
+import { LoginRequest , LoginResponse, ForgotPasswordRequest } from '../models/auth.model';
 import { API_CONFIG } from './../../../core/config/api.config';
 @Injectable({
     providedIn : 'root'
-});
+})
 
 export class AuthService {
 
@@ -19,5 +19,9 @@ export class AuthService {
 
     logout() : Observable<void>{
         return this.http.post<void>(`${this.baseUrl}/logout`, {} , {withCredentials : true});
+    }
+
+    forgotPassword(data : ForgotPasswordRequest) : Observable<{message : string}>{
+        return this.http.post<{message : string}>(`${this.baseUrl}/forgot-password`, data, {withCredentials : true});
     }
 }

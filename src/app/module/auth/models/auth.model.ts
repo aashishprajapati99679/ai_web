@@ -14,3 +14,8 @@ export interface LoginResponse {
     message : string;
     user : User;
 }
+
+export interface ForgotPasswordRequest {
+    email : string;
+    mobile : string;
+}
