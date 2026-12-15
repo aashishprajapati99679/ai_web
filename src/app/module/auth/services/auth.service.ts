@@ -15,13 +15,26 @@ export class AuthService {
 
     login(data : LoginRequest) : Observable<LoginResponse>{
         return this.http.post<LoginResponse>(`${this.baseUrl}/login` , data , {withCredentials : true});
-    }
+    };
 
     logout() : Observable<void>{
         return this.http.post<void>(`${this.baseUrl}/logout`, {} , {withCredentials : true});
-    }
+    };
 
     forgotPassword(data : ForgotPasswordRequest) : Observable<{message : string}>{
         return this.http.post<{message : string}>(`${this.baseUrl}/forgot-password`, data, {withCredentials : true});
-    }
+    };
+
+    requestResetOtp(username : string){
+        return this.http.post<{message : string}>(`${this.baseUrl}/request-reset-otp` , {username})
+    };
+
+    verifyRequestOtp(username : string , otp : string){
+        return this.http.post<{message : string; resetToken : string}>(`${this.baseUrl}/verify-reset-otp` , {username , otp});
+    };
+
+    resetPassword(resetToken : string , newPassword : string){
+        return this.http.post<{message : string}>(`${this.baseUrl}/reset-password` , {resetToken , newPassword});
+    };
+    
 }
