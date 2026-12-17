@@ -1,5 +1,6 @@
 
 import { Routes } from '@angular/router';
+import { authGuard } from './module/auth/guards/auth.guard';
 
 export const routes: Routes = [
 
@@ -14,6 +15,12 @@ export const routes: Routes = [
     path : 'auth',
     loadChildren : () => import('./module/auth/auth.routes').then(m => m.AUTH_ROUTES)
   },
+  {
+    path: 'dashboard',
+    canActivate: [authGuard],
+    loadComponent: () => import('./module/dashboard/dashboard').then(m => m.Dashboard)
+  },
+
 //   // Authentication
 //   {
 //     path: 'auth',
@@ -129,6 +136,6 @@ export const routes: Routes = [
   // Invalid route
   {
     path: '**',
-    redirectTo: 'dashboard'
+    redirectTo: 'auth/login'
   }
 ];

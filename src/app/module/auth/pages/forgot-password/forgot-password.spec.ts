@@ -1,3 +1,6 @@
+import { provideHttpClient } from '@angular/common/http';
+import { provideRouter } from '@angular/router';
+import { provideToastr } from '@openng/ngx-toastr';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ForgotPassword } from './forgot-password';
 
@@ -8,6 +11,7 @@ describe('ForgotPassword', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [ForgotPassword],
+      providers: [provideRouter([]), provideHttpClient(), provideToastr()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ForgotPassword);

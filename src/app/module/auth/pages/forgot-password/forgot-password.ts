@@ -1,61 +1,44 @@
-
-import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, inject, signal } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { ToastrService } from '@openng/ngx-toastr';
-
+import { apiError } from '../../../../core/api-error';
 import { AuthService } from '../../services/auth.service';
-import { ForgotPasswordRequest } from '../../models/auth.model';
 
 @Component({
   selector: 'app-forgot-password',
-  standalone: true,
   imports: [FormsModule, RouterLink],
   templateUrl: './forgot-password.html',
   styleUrl: './forgot-password.scss',
 })
 export class ForgotPassword {
+  private readonly authService = inject(AuthService);
+  private readonly router = inject(Router);
+  private readonly toastr = inject(ToastrService);
 
-  email: string = '';
-  mobile: string = '';
-  loading: boolean = false;
-
-  constructor(private authService: AuthService, private toastr: ToastrService) {}
+  protected email = '';
+  protected phoneNumber = '';
+  protected readonly loading = signal(false);
 
   submitForm(): void {
-
-    if (!this.email.trim() || !this.mobile.trim()) {
-      this.toastr.error('Email and mobile number are required.');
+    const email = this.email.trim();
+    const phoneNumber = this.phoneNumber.trim();
+    if (!email || !/^\d{10}$/.test(phoneNumber)) {
+      this.toastr.error('Enter your email and 10-digit mobile number.');
       return;
     }
+    this.loading.set(true);
 
-    this.loading = true;
-
-    const requestData: ForgotPasswordRequest = {
-      email: this.email.trim(),
-      mobile: this.mobile.trim()
-    };
-
-    this.authService.forgotPassword(requestData).subscribe({
-
+    this.authService.forgotPassword({ email, phoneNumber }).subscribe({
       next: (response) => {
-        this.loading = false;
-
-        this.toastr.success(
-          response.message,
-          'OTP Sent Successfully'
-        );
+        this.loading.set(false);
+        this.toastr.success(response.message);
+        this.router.navigate(['/auth/reset-password'], { state: { email } });
       },
-
       error: (error) => {
-        this.loading = false;
-
-        this.toastr.error(
-          error.error?.message || 'Unable to send OTP.',
-          'Failed to Send OTP'
-        );
-      }
-
+        this.loading.set(false);
+        this.toastr.error(apiError(error, 'Unable to send OTP.'), 'Failed to Send OTP');
+      },
     });
   }
 }

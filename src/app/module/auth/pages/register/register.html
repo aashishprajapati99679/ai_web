@@ -1,0 +1,69 @@
+<div class="register-container">
+  <h1>Register</h1>
+
+  @if (step() === 'form') {
+    <form #form="ngForm" (ngSubmit)="register(form)" novalidate>
+      @for (section of sections; track section.title) {
+        <fieldset>
+          <legend>{{ section.title }}</legend>
+
+          @for (field of section.fields; track field.key) {
+            @let required = field.required ?? false;
+            @let mark = required ? ' *' : '';
+            <label [class.wide]="field.type === 'textarea' || field.type === 'checkbox'">
+              @switch (field.type) {
+                @case ('checkbox') {
+                  <span>
+                    <input type="checkbox" [name]="field.key" [(ngModel)]="model[field.key]" [required]="required" />
+                    {{ field.label }}{{ mark }}
+                  </span>
+                }
+                @case ('textarea') {
+                  {{ field.label }}{{ mark }}
+                  <textarea rows="3" [name]="field.key" [(ngModel)]="model[field.key]" [required]="required"
+                    [attr.maxlength]="field.maxlength"></textarea>
+                }
+                @case ('select') {
+                  {{ field.label }}{{ mark }}
+                  <select [name]="field.key" [(ngModel)]="model[field.key]" [required]="required">
+                    @for (option of field.options; track option) {
+                      <option [value]="option">{{ option }}</option>
+                    }
+                  </select>
+                }
+                @case ('number') {
+                  {{ field.label }}{{ mark }}
+                  <input type="number" min="0" step="any" [name]="field.key" [(ngModel)]="model[field.key]" [required]="required" />
+                }
+                @default {
+                  {{ field.label }}{{ mark }}
+                  <input [attr.type]="field.type" [name]="field.key" [(ngModel)]="model[field.key]" [required]="required"
+                    [attr.maxlength]="field.maxlength" />
+                }
+              }
+            </label>
+          }
+
+          @if (section.title === 'Documents') {
+            <label>
+              Resume (PDF, max 5 MB) *
+              <input type="file" accept="application/pdf" (change)="selectResume($event)" />
+              @if (resume) { <small>Selected: {{ resume.name }}</small> }
+            </label>
+          }
+        </fieldset>
+      }
+
+      <button type="submit" [disabled]="loading()">{{ loading() ? 'Sending OTP...' : 'Register' }}</button>
+    </form>
+  } @else {
+    <form (ngSubmit)="verify()">
+      <p>Enter the 6-digit OTP sent to {{ model['phoneNumber'] }}.</p>
+      <input type="text" name="otp" [(ngModel)]="otp" maxlength="6" inputmode="numeric" autocomplete="one-time-code" />
+      <button type="submit" [disabled]="loading()">{{ loading() ? 'Verifying...' : 'Verify OTP' }}</button>
+      <button type="button" (click)="edit()">Back to form</button>
+    </form>
+  }
+
+  <p>Already registered? <a routerLink="/auth/login">Sign In</a></p>
+</div>

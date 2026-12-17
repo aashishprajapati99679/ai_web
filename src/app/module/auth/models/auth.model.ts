@@ -4,18 +4,26 @@ export interface LoginRequest {
 }
 
 export interface User {
-    id : string;
+    id : number;
     email : string;
-    name : string;
+    firstName : string;
+    lastName : string;
     role : string;
 }
 
 export interface LoginResponse {
     message : string;
+    accessToken : string;
+    refreshToken : string;
+    expiresIn : number; // seconds
     user : User;
+}
+
+export interface MessageResponse {
+    message : string;
 }
 
 export interface ForgotPasswordRequest {
     email : string;
-    mobile : string;
+    phoneNumber : string;
 }
