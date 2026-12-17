@@ -1,0 +1,11 @@
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 30px 36px 0; }
+.brand { color: #000; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; text-decoration: none; }
+.pill {
+  padding: 17px 26px; border: 0; border-radius: 999px; background: #000; color: #fff;
+  font: 600 16px var(--font); text-decoration: none; cursor: pointer;
+}
+@media (max-width: 720px) {
+  header { padding: 16px 16px 0; }
+  .brand { font-size: 20px; }
+  .pill { padding: 11px 16px; font-size: 14px; }
+}

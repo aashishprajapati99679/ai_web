@@ -1,1 +1,8 @@
-<p>navbar works!</p>
+<header>
+  <a class="brand" routerLink="/">INTERVIEWAI</a>
+  @if (user(); as current) {
+    <button type="button" class="pill" (click)="signOut()">Sign out ({{ current.firstName }})</button>
+  } @else {
+    <a class="pill" routerLink="/auth/login">Sign in / Sign up</a>
+  }
+</header>

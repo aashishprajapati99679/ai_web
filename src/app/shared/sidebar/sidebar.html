@@ -1,1 +1,37 @@
-<p>sidebar works!</p>
+<nav class="rail" aria-label="Main">
+  <a class="logo" routerLink="/" aria-label="InterviewAI home"><img src="assets/images/EnterLogo.jpg" alt="" /></a>
+
+  @for (item of items; track item.label) {
+    <ng-container *ngTemplateOutlet="entry; context: { $implicit: item }" />
+  }
+  <div class="bottom">
+    <ng-container *ngTemplateOutlet="entry; context: { $implicit: more }" />
+  </div>
+</nav>
+
+<ng-template #entry let-item>
+  <div class="entry">
+    @if (item.menu) {
+      <button type="button" class="item" aria-haspopup="true">
+        <app-icon [name]="item.icon" />
+        <span>{{ item.label }}</span>
+      </button>
+      <div class="flyout">
+        <ul>
+          @for (link of item.menu; track link.label) {
+            <li>
+              <a [routerLink]="link.link" [queryParams]="link.role ? { role: link.role } : null" (click)="close()">
+                {{ link.label }}
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+    } @else {
+      <a class="item" [routerLink]="item.link" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        <app-icon [name]="item.icon" />
+        <span>{{ item.label }}</span>
+      </a>
+    }
+  </div>
+</ng-template>

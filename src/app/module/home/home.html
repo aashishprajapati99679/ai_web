@@ -1,0 +1,43 @@
+<section class="hero">
+  <p class="badge"><span></span>Developer hiring · AI-assisted interviews</p>
+  <h1>Find your developer role.<span>Then ace the interview.</span></h1>
+  <p class="lead">
+    Pick the role that fits you, share your skills and resume, and tell us when you are free to interview.
+  </p>
+
+  <div class="search-row">
+    <form class="search" role="search" (submit)="search($event)">
+      <app-icon name="spark" />
+      <input type="search" aria-label="Search roles" placeholder="Search a role, e.g. Angular"
+        [value]="query()" (input)="query.set($any($event.target).value)" />
+      <button type="submit">Search</button>
+    </form>
+    <a class="apply" routerLink="/auth/register">Apply now</a>
+  </div>
+
+  @if (query().trim()) {
+    <div class="chips" aria-live="polite">
+      @for (role of matches(); track role) {
+        <button type="button" (click)="apply(role)">{{ role }}</button>
+      } @empty {
+        <span>No role matches “{{ query() }}”.</span>
+      }
+    </div>
+  } @else {
+    <div class="chips">
+      <span>Try:</span>
+      @for (role of suggestions; track role) {
+        <button type="button" (click)="apply(role)">{{ role }}</button>
+      }
+    </div>
+  }
+
+  <div class="cards">
+    @for (card of cards; track card.title) {
+      <button type="button" class="card" (click)="apply(card.role)">
+        <span class="tile" [style.color]="card.color"><app-icon [name]="card.icon" /></span>
+        <span class="caption">{{ card.title }} <span class="go"><app-icon name="arrow" /></span></span>
+      </button>
+    }
+  </div>
+</section>

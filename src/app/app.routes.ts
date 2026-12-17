@@ -7,8 +7,8 @@ export const routes: Routes = [
   // Default route
   {
     path: '',
-    redirectTo: 'auth/login',
-    pathMatch: 'full'
+    pathMatch: 'full',
+    loadComponent: () => import('./module/home/home').then(m => m.Home)
   },
 //Authentication Reoutes
   {
@@ -136,6 +136,6 @@ export const routes: Routes = [
   // Invalid route
   {
     path: '**',
-    redirectTo: 'auth/login'
+    redirectTo: ''
   }
 ];

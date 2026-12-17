@@ -1,3 +1,5 @@
+import { JOB_ROLES } from '../../../../core/job-roles';
+
 export interface Field {
   key: string;
   label: string;
@@ -7,24 +9,6 @@ export interface Field {
   maxlength?: number;
   list?: boolean; // typed comma separated, sent as an array
 }
-
-// same list as JOB_ROLES in ai_api
-const JOB_ROLES = [
-    'Frontend Developer',
-    'Backend Developer',
-    'Full Stack Developer',
-    'Angular Developer',
-    'React Developer',
-    'Node.js Developer',
-    'Java Developer',
-    'Python Developer',
-    '.NET Developer',
-    'PHP Developer',
-    'Mobile App Developer',
-    'DevOps Engineer',
-    'AI/ML Developer',
-    'QA / Test Engineer',
-];
 
 // mirrors UserRegistationDto in ai_api
 export const SECTIONS: { title: string; fields: Field[] }[] = [

@@ -1,7 +1,8 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ToastrService } from '@openng/ngx-toastr';
+import { JOB_ROLES } from '../../../../core/job-roles';
 import { apiError } from '../../../../core/api-error';
 import { AuthService } from '../../services/auth.service';
 import { Field, SECTIONS } from './register.fields';
@@ -22,6 +23,12 @@ export class Register {
   protected readonly sections = SECTIONS;
   protected readonly model: Record<string, string | number | boolean | null> = {};
   protected resume: File | null = null;
+
+  constructor() {
+    // the home page and sidebar link here with a role already chosen
+    const role = inject(ActivatedRoute).snapshot.queryParamMap.get('role');
+    if (role && JOB_ROLES.includes(role)) this.model['jobRole'] = role;
+  }
   protected otp = '';
   protected readonly step = signal<'form' | 'otp'>('form');
   protected readonly loading = signal(false);
