@@ -136,6 +136,6 @@ export const routes: Routes = [
   // Invalid route
   {
     path: '**',
-    redirectTo: ''
+    loadComponent: () => import('./pages/not-found/not-found').then(m => m.NotFound)
   }
 ];
