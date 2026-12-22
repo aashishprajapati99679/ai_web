@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, tap } from 'rxjs';
+import { Observable, catchError, finalize, map, of, tap } from 'rxjs';
 import { ForgotPasswordRequest, LoginRequest, LoginResponse, MessageResponse, User } from '../models/auth.model';
 import { API_CONFIG } from './../../../core/config/api.config';
 
@@ -30,9 +30,22 @@ export class AuthService {
         );
     }
 
-    /** Forgets the tokens in this browser; the backend has no logout endpoint yet. */
-    logout() : void {
+    /** Forgets the tokens in this browser only. */
+    clearSession() : void {
         localStorage.removeItem(SESSION_KEY);
+    }
+
+    /** Ends the session on the server too; the browser is signed out even if that call fails. */
+    logout() : Observable<void> {
+        return this.http.post(`${this.baseUrl}/logout`, {}).pipe(
+            map(() => undefined),
+            catchError(() => of(undefined)),
+            finalize(() => this.clearSession()),
+        );
+    }
+
+    changePassword(currentPassword : string, newPassword : string) : Observable<MessageResponse> {
+        return this.http.post<MessageResponse>(`${this.baseUrl}/change-password`, { currentPassword, newPassword });
     }
 
     /** The current session, or null when signed out or the access token has expired. */

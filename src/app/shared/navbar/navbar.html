@@ -1,7 +1,30 @@
 <header>
   <a class="brand" routerLink="/">INTERVIEWAI</a>
+
   @if (user(); as current) {
-    <button type="button" class="pill" (click)="signOut()">Sign out ({{ current.firstName }})</button>
+    <div class="profile">
+      <button type="button" class="avatar" aria-haspopup="menu" [attr.aria-expanded]="menuOpen()"
+        aria-label="Profile menu" (click)="toggleMenu()">{{ initials(current) }}</button>
+
+      @if (menuOpen()) {
+        <div class="menu" role="menu">
+          <div class="who">
+            <span class="avatar big">{{ initials(current) }}</span>
+            <div>
+              <strong>{{ current.firstName }} {{ current.lastName }}</strong>
+              <small>{{ current.role }}</small>
+            </div>
+          </div>
+          <hr />
+          <a role="menuitem" routerLink="/change-password" (click)="closeMenu()">
+            <app-icon name="lock" /> Change Password
+          </a>
+          <button type="button" role="menuitem" (click)="logout()">
+            <app-icon name="logout" /> Logout
+          </button>
+        </div>
+      }
+    </div>
   } @else {
     <a class="pill" routerLink="/auth/login">Sign in / Sign up</a>
   }

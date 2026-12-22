@@ -16,7 +16,6 @@ export class Dashboard {
   protected readonly user = this.auth.session()?.user;
 
   signOut(): void {
-    this.auth.logout();
-    this.router.navigate(['/auth/login']);
+    this.auth.logout().subscribe(() => this.router.navigate(['/auth/login']));
   }
 }

@@ -19,7 +19,7 @@ export const authInterceptor : HttpInterceptorFn = (request, next) => {
         catchError((error : HttpErrorResponse) => {
             // a wrong password at login is also a 401, and is not an expired session
             if (error.status === 401 && !request.url.endsWith('/auth/login')) {
-                auth.logout();
+                auth.clearSession();
                 router.navigate(['/auth/login']);
             }
             return throwError(() => error);

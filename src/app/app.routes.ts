@@ -21,6 +21,12 @@ export const routes: Routes = [
     loadComponent: () => import('./module/dashboard/dashboard').then(m => m.Dashboard)
   },
   {
+    path: 'change-password',
+    canActivate: [authGuard],
+    data: { mode: 'change' },
+    loadComponent: () => import('./module/auth/pages/reset-password/reset-password').then(m => m.ResetPassword)
+  },
+  {
     path : 'system-admin',
     canActivate: [authGuard],
     loadChildren : () => import('./module/systemAdmin/systemAdmin.routes').then( m => m.SYSTEM_ADMIN_ROUTES)

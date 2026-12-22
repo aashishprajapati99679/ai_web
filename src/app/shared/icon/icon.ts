@@ -11,6 +11,8 @@ const PATHS = {
   layers: 'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5',
   phone: 'M7 3h10v18H7zM11 18h2',
   spark: 'M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z',
+  lock: 'M5 11h14v10H5zM8 11V7a4 4 0 018 0v4',
+  logout: 'M9 21H5V3h4M16 17l5-5-5-5M21 12H9',
   arrow: 'M5 12h14M13 6l6 6-6 6',
 };
 
