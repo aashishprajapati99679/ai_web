@@ -23,6 +23,16 @@ export class Sidebar {
     { label: 'Roles', icon: 'briefcase', menu: JOB_ROLES.map((role) => ({ label: role, link: '/auth/register', role })) },
     { label: 'Dashboard', icon: 'grid', link: '/dashboard' },
     { label: 'Register', icon: 'user', link: '/auth/register' },
+    {
+      label: 'Admin',
+      icon: 'briefcase',
+      menu: [
+        { label: 'Users', link: '/system-admin/user-management' },
+        { label: 'Roles & Permissions', link: '/system-admin/role-permission' },
+        { label: 'Audit Logs', link: '/system-admin/audit-log' },
+        { label: 'Settings', link: '/system-admin/setting' },
+      ],
+    },
   ];
 
   protected readonly more: Item = {
